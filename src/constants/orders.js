@@ -1,0 +1,15 @@
+/** Constantes del historial de compras. */
+
+export const MSG_HISTORY_LOADING = 'Cargando tus compras…';
+
+export const MSG_HISTORY_EMPTY =
+  'Aún no tienes compras registradas. ¡Explora el catálogo!';
+
+export const MSG_HISTORY_TITLE = 'Historial de compras';
+
+export const MSG_HISTORY_TRACKING_SECTION =
+  'Seguimiento de pedidos';
+
+export const MSG_TAB_PROFILE = 'Mi cuenta';
+
+export const MSG_TAB_HISTORY = 'Mis compras';

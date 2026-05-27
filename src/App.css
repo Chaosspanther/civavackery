@@ -1,0 +1,59 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  max-width: 1400px; /* Wider to accommodate sidebar well */
+  margin: 0 auto;
+  padding: 2rem 20px;
+  width: 100%;
+}
+
+.catalog-section {
+  scroll-margin-top: 5rem;
+}
+
+.catalog-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.mobile-filter-toggle {
+  display: none;
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.btn-filter {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: var(--surface);
+  color: var(--text-dark);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.btn-filter:hover {
+  background-color: var(--primary-hover);
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .catalog-layout {
+    flex-direction: column;
+  }
+  
+  .mobile-filter-toggle {
+    display: block;
+  }
+}
+

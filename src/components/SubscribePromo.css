@@ -1,0 +1,294 @@
+.subscribe-promo {
+  margin: 3rem 0;
+  scroll-margin-top: 5rem;
+}
+
+.subscribe-card {
+  display: grid;
+  gap: 2rem;
+  padding: 2rem;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    135deg,
+    rgba(169, 198, 165, 0.08) 0%,
+    rgba(252, 211, 77, 0.12) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .subscribe-card {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+  }
+}
+
+.subscribe-tag {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.subscribe-main h2 {
+  font-size: 1.75rem;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+
+.subscribe-lead {
+  color: var(--text-light);
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+.subscribe-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.subscribe-form input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+}
+
+.birthdate-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  width: 100%;
+}
+
+.subscribe-form input[type='date'] {
+  min-width: 100%;
+}
+
+.btn-subscribe-promo {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-subscribe-promo:hover {
+  opacity: 0.92;
+}
+
+.subscribe-offer-msg {
+  font-size: 0.9rem;
+  color: var(--primary-hover);
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  background: rgba(169, 198, 165, 0.1);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--primary);
+  margin-top: 0.5rem;
+}
+
+.subscribe-success {
+  margin-top: 0.75rem;
+  color: #276749;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.subscribe-coupon-box {
+  background: var(--surface);
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--primary);
+  margin-bottom: 1rem;
+}
+
+.coupon-label {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 0.35rem;
+}
+
+.coupon-code {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.5rem;
+}
+
+.coupon-used-badge {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.subscribe-coupon-box.coupon-used .coupon-code,
+.birthday-coupon-active.coupon-used code {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.coupon-hint {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.subscribe-email {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  color: var(--text-dark);
+}
+
+.subscribe-visual {
+  text-align: center;
+}
+
+.discount-circle {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.discount-num {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.discount-text {
+  font-size: 0.85rem;
+  opacity: 0.95;
+}
+
+.subscribe-visual > p {
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+.visual-birthday {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: var(--primary) !important;
+}
+
+.birthday-promo-box {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    rgba(252, 211, 77, 0.25) 0%,
+    rgba(169, 198, 165, 0.15) 100%
+  );
+  border: 2px solid var(--accent);
+}
+
+.birthday-promo-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--text-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.birthday-promo-text {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.btn-birthday-coupon {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--text-dark);
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: opacity var(--transition-fast);
+}
+
+.btn-birthday-coupon:hover {
+  opacity: 0.9;
+}
+
+.birthday-promo-wait {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.birthday-coupon-active {
+  text-align: center;
+  padding: 0.75rem;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  border: 2px dashed var(--accent);
+}
+
+.birthday-coupon-active code {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.1em;
+}
+
+.birthday-coupon-active p {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 0.35rem;
+}
+
+.subscribe-auth-prompt {
+  text-align: center;
+  padding: 2.5rem 2rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.subscribe-auth-prompt h2 {
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+}
+
+.subscribe-auth-prompt p {
+  color: var(--text-light);
+  margin-bottom: 1.25rem;
+}
+
+.auth-redirect-btn {
+  display: inline-block;
+  text-align: center;
+}
+
+.birthday-promo-msg {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #276749;
+  font-weight: 500;
+}

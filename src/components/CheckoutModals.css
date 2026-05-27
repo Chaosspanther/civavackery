@@ -1,0 +1,323 @@
+.checkout-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 55, 72, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: modal-fade-in 0.25s ease;
+}
+
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.checkout-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem 1.75rem;
+  border-radius: var(--radius-xl);
+  text-align: center;
+  animation: modal-slide-up 0.3s ease;
+}
+
+@keyframes modal-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--text-light);
+}
+
+.modal-close:hover {
+  color: var(--primary);
+}
+
+.modal-badge {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.checkout-modal h2 {
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  margin-bottom: 0.75rem;
+}
+
+.checkout-modal p {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+
+.modal-coupon-hint {
+  font-size: 0.9rem !important;
+  color: var(--primary) !important;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.btn-modal {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+}
+
+.btn-modal.primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+}
+
+.btn-modal.primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-modal.secondary {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-dark);
+}
+
+.btn-modal.secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.thank-you-modal .thank-you-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thank-you-extra {
+  background: rgba(169, 198, 165, 0.1);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem !important;
+  color: var(--text-dark) !important;
+}
+
+.thank-you-total {
+  font-size: 1.05rem !important;
+  color: var(--text-dark) !important;
+  margin: 1rem 0 !important;
+}
+
+.thank-you-total strong {
+  color: var(--primary);
+}
+
+.thank-you-modal.thank-you-with-tracking {
+  max-width: 460px;
+  text-align: left;
+}
+
+.thank-you-modal.thank-you-with-tracking .thank-you-icon,
+.thank-you-modal.thank-you-with-tracking h2,
+.thank-you-modal.thank-you-with-tracking > p:first-of-type {
+  text-align: center;
+}
+
+.thank-you-tracking-hint {
+  font-size: 0.8rem !important;
+  text-align: center;
+  margin-top: 0.5rem !important;
+}
+
+.thank-you-guest-box {
+  text-align: left;
+  padding: 1rem;
+  margin: 0.75rem 0;
+  background: rgba(169, 198, 165, 0.08);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.thank-you-order-number {
+  font-size: 0.95rem !important;
+  color: var(--text-dark) !important;
+  margin-bottom: 0.65rem !important;
+}
+
+.thank-you-order-number strong {
+  color: var(--primary);
+}
+
+.thank-you-guest-delivery,
+.thank-you-guest-whatsapp {
+  font-size: 0.85rem !important;
+  line-height: 1.45 !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.btn-modal.whatsapp-cta {
+  display: inline-block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.65rem 1rem;
+  background: #25d366;
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-modal.whatsapp-cta:hover {
+  background: #1da851;
+}
+
+.invoice-modal {
+  text-align: left;
+}
+
+.invoice-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.invoice-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.invoice-option input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.invoice-option.selected {
+  border-color: var(--primary);
+  background: rgba(169, 198, 165, 0.08);
+}
+
+.invoice-option-title {
+  font-weight: 700;
+  color: var(--text-dark);
+  font-size: 1rem;
+}
+
+.invoice-option-desc {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 0.25rem;
+}
+
+.invoice-email-info {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  background: rgba(169, 198, 165, 0.1);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.invoice-email-field {
+  margin-bottom: 1rem;
+}
+
+.invoice-email-field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--text-dark);
+}
+
+.invoice-email-field input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+}
+
+.thank-you-invoice.email-sent {
+  color: #276749;
+  background: rgba(39, 103, 73, 0.1);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+}
+
+.thank-you-invoice.email-failed {
+  color: #c53030;
+  background: rgba(197, 48, 48, 0.08);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+}
+
+.thank-you-invoice {
+  background: #e6fffa;
+  color: #234e52;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem !important;
+  margin-bottom: 0.75rem !important;
+  text-align: center;
+}
+
+.thank-you-doc-type {
+  font-size: 0.9rem !important;
+  color: var(--text-dark) !important;
+  margin-bottom: 0.5rem !important;
+}
+
+@media (max-width: 400px) {
+  .invoice-options {
+    grid-template-columns: 1fr;
+  }
+}
