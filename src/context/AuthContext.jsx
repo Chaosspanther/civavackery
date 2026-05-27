@@ -9,6 +9,7 @@ import React, {
   useContext,
   useEffect,
   useCallback,
+  useRef,
 } from 'react';
 import { MIN_PASSWORD_LENGTH } from '../constants/auth';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
@@ -18,6 +19,7 @@ import {
   upsertProfile,
 } from '../utils/profiles';
 import { isStaffRole } from '../constants/fulfillment';
+import { clearLegacyAuthStorage } from '../utils/authStorage';
 
 const AuthContext = createContext();
 
@@ -34,8 +36,11 @@ const resolveSessionUser = async (authUser) => {
 export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(null);
   const [authReady, setAuthReady] = useState(false);
+  const initialSessionHandled = useRef(false);
 
   useEffect(() => {
+    clearLegacyAuthStorage();
+
     if (!isSupabaseConfigured) {
       setAuthReady(true);
       return undefined;
@@ -43,28 +48,74 @@ export const AuthProvider = ({ children }) => {
 
     let mounted = true;
 
-    const initSession = async () => {
-      const { data } = await supabase.auth.getSession();
+    const applyAuthUser = async (authUser) => {
+      if (!authUser) {
+        setCurrentUser(null);
+        return;
+      }
+      const sessionUser = await resolveSessionUser(authUser);
+      if (mounted) {
+        setCurrentUser(sessionUser);
+        clearLegacyAuthStorage();
+      }
+    };
+
+    const bootstrap = async () => {
+      const { data, error } = await supabase.auth.getSession();
+
       if (!mounted) return;
 
+      if (error) {
+        console.error('[auth] getSession', error.message);
+      }
+
+      initialSessionHandled.current = true;
+
       if (data.session?.user) {
-        const sessionUser = await resolveSessionUser(data.session.user);
-        if (mounted) setCurrentUser(sessionUser);
+        await applyAuthUser(data.session.user);
+      } else {
+        setCurrentUser(null);
       }
 
       setAuthReady(true);
     };
 
-    initSession();
+    bootstrap();
 
     const { data: listener } = supabase.auth.onAuthStateChange(
-      async (_event, session) => {
+      (event, session) => {
         if (!mounted) return;
 
+        if (event === 'INITIAL_SESSION') {
+          if (!initialSessionHandled.current) {
+            initialSessionHandled.current = true;
+            applyAuthUser(session?.user ?? null).finally(() => {
+              if (mounted) setAuthReady(true);
+            });
+          }
+          return;
+        }
+
+        if (event === 'SIGNED_OUT') {
+          setCurrentUser(null);
+          setAuthReady(true);
+          return;
+        }
+
+        if (
+          event === 'SIGNED_IN' ||
+          event === 'TOKEN_REFRESHED' ||
+          event === 'USER_UPDATED'
+        ) {
+          applyAuthUser(session?.user ?? null).finally(() => {
+            if (mounted) setAuthReady(true);
+          });
+          return;
+        }
+
         if (session?.user) {
-          const sessionUser = await resolveSessionUser(session.user);
-          setCurrentUser(sessionUser);
-        } else {
+          applyAuthUser(session.user);
+        } else if (event !== 'PASSWORD_RECOVERY') {
           setCurrentUser(null);
         }
 
@@ -136,6 +187,7 @@ export const AuthProvider = ({ children }) => {
 
     const sessionUser = await resolveSessionUser(data.user);
     setCurrentUser(sessionUser);
+    clearLegacyAuthStorage();
 
     return { ok: true, user: sessionUser };
   }, []);
@@ -157,6 +209,7 @@ export const AuthProvider = ({ children }) => {
 
     const sessionUser = await resolveSessionUser(data.user);
     setCurrentUser(sessionUser);
+    clearLegacyAuthStorage();
 
     return { ok: true, user: sessionUser };
   }, []);
@@ -185,6 +238,7 @@ export const AuthProvider = ({ children }) => {
       await supabase.auth.signOut();
     }
     setCurrentUser(null);
+    clearLegacyAuthStorage();
   }, []);
 
   const isAuthenticated = Boolean(currentUser);

@@ -112,5 +112,5 @@ export const buildOrderTrackingUrl = (orderNumber) => {
     fromEnv ||
     (typeof window !== 'undefined' ? window.location.origin : '');
   const code = encodeURIComponent(orderNumber || '');
-  return `${base}/#historial?pedido=${code}`;
+  return `${base}/#cuenta?pedido=${code}`;
 };

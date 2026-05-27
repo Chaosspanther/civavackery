@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import {
@@ -15,6 +15,9 @@ import {
 import {
   MSG_TAB_PROFILE,
   MSG_TAB_HISTORY,
+  SESSION_OPEN_HISTORY_KEY,
+  NAV_OPEN_HISTORY_EVENT,
+  HASH_ACCOUNT,
 } from '../constants/orders';
 import PurchaseHistory from './PurchaseHistory';
 import './AuthSection.css';
@@ -39,34 +42,61 @@ const AuthSection = () => {
   const [success, setSuccess] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const openHistoryTab = () => {
-    setAccountTab('history');
-    const cuenta = document.getElementById('cuenta');
-    if (cuenta) {
-      cuenta.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const wantsHistoryNav = useCallback(() => {
+    if (sessionStorage.getItem(SESSION_OPEN_HISTORY_KEY) === '1') {
+      return true;
     }
-  };
+    const hash = window.location.hash.toLowerCase();
+    if (hash.startsWith('#historial')) return true;
+    if (hash.startsWith(HASH_ACCOUNT) && hash.includes('pedido=')) {
+      return true;
+    }
+    return false;
+  }, []);
 
-  useEffect(() => {
-    const hash = window.location.hash;
-    const wantsHistory =
-      hash.startsWith('#historial') ||
-      sessionStorage.getItem('civa_open_history') === '1';
+  const scrollToAccountSection = useCallback(() => {
+    requestAnimationFrame(() => {
+      document.getElementById('cuenta')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  }, []);
 
-    if (!wantsHistory) return;
+  const goToPurchaseHistory = useCallback(() => {
+    setAccountTab('history');
+    scrollToAccountSection();
+  }, [scrollToAccountSection]);
 
-    sessionStorage.removeItem('civa_open_history');
+  const handleHistoryNavigation = useCallback(() => {
+    if (!wantsHistoryNav()) return;
+
+    sessionStorage.removeItem(SESSION_OPEN_HISTORY_KEY);
 
     if (isAuthenticated) {
-      openHistoryTab();
+      goToPurchaseHistory();
       return;
     }
 
-    const cuenta = document.getElementById('cuenta');
-    if (cuenta) {
-      cuenta.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, [isAuthenticated]);
+    scrollToAccountSection();
+  }, [
+    isAuthenticated,
+    wantsHistoryNav,
+    goToPurchaseHistory,
+    scrollToAccountSection,
+  ]);
+
+  useEffect(() => {
+    handleHistoryNavigation();
+
+    window.addEventListener('hashchange', handleHistoryNavigation);
+    window.addEventListener(NAV_OPEN_HISTORY_EVENT, handleHistoryNavigation);
+
+    return () => {
+      window.removeEventListener('hashchange', handleHistoryNavigation);
+      window.removeEventListener(NAV_OPEN_HISTORY_EVENT, handleHistoryNavigation);
+    };
+  }, [handleHistoryNavigation]);
 
   const syncSubscriber = (userEmail, userBirthDate) => {
     if (userEmail) {
@@ -154,7 +184,7 @@ const AuthSection = () => {
             <button
               type="button"
               className={`auth-tab ${accountTab === 'history' ? 'active' : ''}`}
-              onClick={() => setAccountTab('history')}
+              onClick={goToPurchaseHistory}
             >
               {MSG_TAB_HISTORY}
             </button>
@@ -170,7 +200,7 @@ const AuthSection = () => {
               </a>
             </div>
           ) : (
-            <div id="historial">
+            <div className="account-history-panel">
               <PurchaseHistory />
             </div>
           )}

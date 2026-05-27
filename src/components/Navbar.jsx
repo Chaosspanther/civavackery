@@ -2,12 +2,23 @@ import React from 'react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { MSG_WELCOME } from '../constants/auth';
+import {
+  SESSION_OPEN_HISTORY_KEY,
+  NAV_OPEN_HISTORY_EVENT,
+} from '../constants/orders';
 import logoNav from '../../LOGOS/logobakery.png';
 import './Navbar.css';
 
+const openPurchaseHistory = (e) => {
+  e.preventDefault();
+  sessionStorage.setItem(SESSION_OPEN_HISTORY_KEY, '1');
+  window.dispatchEvent(new Event(NAV_OPEN_HISTORY_EVENT));
+};
+
 const Navbar = () => {
   const { cartCount, openCart } = useCart();
-  const { isAuthenticated, currentUser, isStaff, logout } = useAuth();
+  const { isAuthenticated, currentUser, isStaff, authReady, logout } =
+    useAuth();
 
   return (
     <header className="navbar glass">
@@ -24,13 +35,14 @@ const Navbar = () => {
           <a href="#inicio">Inicio</a>
           <a href="#catalogo">Catálogo</a>
           <a href="#cuenta">
-            {isAuthenticated ? 'Mi cuenta' : 'Ingresar'}
+            {!authReady
+              ? 'Cuenta…'
+              : isAuthenticated
+                ? 'Mi cuenta'
+                : 'Ingresar'}
           </a>
-          {isAuthenticated && (
-            <a
-              href="#historial"
-              onClick={() => sessionStorage.setItem('civa_open_history', '1')}
-            >
+          {authReady && isAuthenticated && (
+            <a href="#cuenta" onClick={openPurchaseHistory}>
               Mis compras
             </a>
           )}
@@ -44,7 +56,7 @@ const Navbar = () => {
         </nav>
 
         <div className="navbar-actions">
-          {isAuthenticated && currentUser && (
+          {authReady && isAuthenticated && currentUser && (
             <div className="navbar-welcome">
               <span className="welcome-text">
                 {MSG_WELCOME} {currentUser.name}
